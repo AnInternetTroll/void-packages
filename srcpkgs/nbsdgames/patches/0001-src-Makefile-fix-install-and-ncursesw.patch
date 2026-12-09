@@ -1,0 +1,31 @@
+From d612b316c56b52e900dc67c0b04b68f328c8114f Mon Sep 17 00:00:00 2001
+From: Luca Matei Pintilie <luca@lucamatei.com>
+Date: Tue, 8 Dec 2026 20:39:34 +0100
+Subject: [PATCH] src/Makefile: fix install and ncursesw
+
+---
+ src/Makefile | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/Makefile b/src/Makefile
+index 962ee6e..f829f35 100644
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -2,12 +2,12 @@
+ 
+ #-O3 --std=c99 -lcurses -DNO_MOUSE for NetBSD curses
+ #adding --std=c99 makes warnings in GNU, and the blame is upon glibc feature test macros. my code is correct.
+-GAMES_DIR?=$(PREFIX)/usr/bin
++GAMES_DIR?=$(PREFIX)/bin
+ SCORES_DIR?=$(PREFIX)/var/games
+ MAN_DIR?=$(PREFIX)/usr/share/man/man6
+ CFLAGS+= -Wno-unused-result -DSCORES_DIR=\"$(SCORES_DIR)\"
+ PKG_CONFIG?=pkg-config
+-LIBS_PKG_CONFIG!=$(PKG_CONFIG) --libs --cflags ncurses
++LIBS_PKG_CONFIG!=$(PKG_CONFIG) --libs --cflags ncursesw
+ LIBS=$(LIBS_PKG_CONFIG) -lm
+ 
+ 
+-- 
+2.55.0
+

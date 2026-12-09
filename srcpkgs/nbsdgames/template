@@ -1,0 +1,21 @@
+# Template file for 'nbsdgames'
+pkgname=nbsdgames
+version=6.0.3
+revision=1
+build_style=gnu-makefile
+# No tests
+make_check=no
+hostmakedepends="pkg-config"
+makedepends="ncurses-devel"
+depends=""
+short_desc="21 text-based games"
+maintainer="Luca Matei Pintilie <luca@lucamatei.com>"
+license="Apache-2.0"
+homepage="https://github.com/abakh/nbsdgames"
+changelog="https://github.com/abakh/nbsdgames/releases"
+distfiles="https://github.com/abakh/nbsdgames/archive/refs/tags/v${version}.tar.gz"
+checksum=359da5f698da00437205eddad3fc97fbdcecfa8cb005fd8d1830fe8fd3dd7e3b
+
+post_install() {
+	mv $DESTDIR/usr/bin/{,nb-}sudoku
+}
